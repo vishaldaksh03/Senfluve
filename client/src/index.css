@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-black text-cream font-sans antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-cream font-normal tracking-wide;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-black px-6 py-3 rounded-none font-medium transition-all duration-300 hover:bg-gold-light tracking-widest uppercase text-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border border-gold text-gold px-6 py-3 rounded-none font-medium transition-all duration-300 hover:bg-gold hover:text-black tracking-widest uppercase text-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .glass-card {
+    @apply bg-black-light/80 backdrop-blur-md border border-white/5;
+  }
+  
+  .input-field {
+    @apply w-full bg-black-light border border-white/10 px-4 py-3 text-cream placeholder-white/40 focus:outline-none focus:border-gold transition-colors duration-300;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a84c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e6cc80;
+}
