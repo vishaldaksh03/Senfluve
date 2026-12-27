@@ -4,6 +4,8 @@ A complete, self-contained demonstration store for **Senfluve**, a fictional eau
 
 No Shopify, no framework, no runtime dependencies: **Node.js built-ins only** (`node:http`, `node:sqlite`, `node:crypto`), server-rendered HTML with a vanilla-JS progressive enhancement layer, and a separate vanilla-JS admin SPA.
 
+> **Live deployment:** **<https://senfluve-store.onrender.com>** (Render free plan, Singapore) — see [DEPLOY.md](DEPLOY.md). The free instance sleeps after 15 minutes without traffic (first visit can take up to a minute), and demo data resets on restart/redeploy.
+
 > **Demo notice.** Everything in this project is sample data. Products ("Demo 1" – "Demo 10", "Discovery Set"), prices, stock, reviews, customers, orders and contact details are invented for demonstration. Payments are **demo Cash on Delivery / UPI only** — no real payment is ever collected and the app never asks for card numbers, CVV, bank details, UPI PINs or PAN. The storefront footer carries a visible demo notice.
 
 ---
@@ -27,7 +29,7 @@ On macOS / Linux use `npm install`, `npm run reset`, `npm start` instead.
 | Admin panel | <http://127.0.0.1:3000/admin> | `admin@senfluve.com` / `admin1234` |
 | Customer account | <http://127.0.0.1:3000/account> | `demo@senfluve.com` / `demo1234` (Aarav Kulkarni) |
 
-Run `npm run reset` once before the first start (or any time you want a clean slate) — it creates `data/senfluve.db` and seeds the demo data. If the database is missing or empty, the server logs a message telling you to run it.
+If `data/senfluve.db` is missing or empty on first start, the server creates it and seeds the demo data automatically. Run `npm run reset` any time you want a clean slate.
 
 ---
 
