@@ -106,7 +106,7 @@ Sessions and cookies:
 
 ### Deploying to your own domain
 
-See **[DEPLOY.md](DEPLOY.md)** for a step-by-step guide: hosting on Render (or Railway / a VPS with Docker) and pointing a GoDaddy domain at it. The repo includes a `Dockerfile` (persistent SQLite volume at `/data`) and a Render Blueprint (`render.yaml`).
+See **[DEPLOY.md](DEPLOY.md)** for a step-by-step guide: one-click deployment on **Render** (free plan, no card required, live at `https://senfluve-store.onrender.com`), optional custom domain, and alternatives (Railway / a VPS with Docker). The repo includes a `Dockerfile` (SQLite volume at `/data`) and a Render Blueprint (`render.yaml`).
 
 ---
 
@@ -115,7 +115,7 @@ See **[DEPLOY.md](DEPLOY.md)** for a step-by-step guide: hosting on Render (or R
 ```
 server.js                 HTTP server, routing, SSR pages, cart/checkout/account handlers, media & static
 Dockerfile                Production image (Node 22, no build step, SQLite volume at /data)
-render.yaml               Render Blueprint (Docker service + 1 GB persistent disk + env prompts)
+render.yaml               Render Blueprint (free Docker service, generated admin password; paid disk lines commented)
 DEPLOY.md                 Hosting guide: Render / Railway / VPS + GoDaddy DNS
 src/
   seed.js                 Demo data + --reset

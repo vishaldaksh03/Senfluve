@@ -345,6 +345,11 @@ function handleStorefront(req, res, url, ctx) {
     return html(res, 200, policyPage({ ...base, key: policyMatch[1] }));
   }
 
+  // Lightweight health probe for Render / load balancers / containers.
+  if (pathname === '/healthz') {
+    return sendText(res, 200, 'ok', { 'Cache-Control': 'no-store' });
+  }
+
   if (pathname === '/robots.txt') {
     const body = [
       'User-agent: *',

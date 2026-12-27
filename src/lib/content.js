@@ -123,9 +123,11 @@ function getAllSettingsRaw() {
 /* Public URL of the store (e.g. https://senfluve.com), used for canonical links, JSON-LD,
    robots.txt and the sitemap. When unset, callers fall back to the request's own host. */
 function getSiteUrl() {
-  return String(process.env.SITE_URL || '')
-    .trim()
-    .replace(/\/+$/, '');
+  const configured = String(process.env.SITE_URL || '').trim();
+  if (configured) return configured.replace(/\/+$/, '');
+  // On Render, RENDER_EXTERNAL_URL is the service's built-in https://<name>.onrender.com URL.
+  const renderUrl = String(process.env.RENDER_EXTERNAL_URL || '').trim();
+  return renderUrl.replace(/\/+$/, '');
 }
 
 /* Demo credential hints (storefront account page + admin sign-in page) are shown in local
