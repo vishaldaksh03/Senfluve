@@ -1,0 +1,8 @@
+node_modules/
+data/senfluve.db
+data/senfluve.db-shm
+data/senfluve.db-wal
+data/image-candidates/
+data/test-artifacts/
+*.log
+.DS_Store

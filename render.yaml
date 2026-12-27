@@ -1,0 +1,32 @@
+# Render Blueprint for Senfluve — https://render.com/docs/blueprint-spec
+#
+# 1. Push this project to a GitHub repository.
+# 2. In Render: New → Blueprint → pick the repository → Apply.
+# 3. Render prompts for the secret values marked `sync: false` below.
+#
+# The persistent disk requires a paid instance type (Starter or higher); on Render's free
+# tier the disk is ephemeral and the demo data simply re-seeds after a restart/redeploy.
+services:
+  - type: web
+    name: senfluve
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: SITE_URL
+        sync: false # e.g. https://yourdomain.com — used for canonical links, sitemap and robots.txt
+      - key: ADMIN_EMAIL
+        sync: false # the admin sign-in email you want (leave blank for admin@senfluve.com)
+      - key: ADMIN_PASSWORD
+        sync: false # at least 8 characters — your own admin password (set a strong one)
+      - key: DEMO_EMAIL
+        sync: false # optional: customer demo account email (leave blank for the default)
+      - key: DEMO_PASSWORD
+        sync: false # optional: customer demo account password (leave blank for the default)
+      - key: TRUST_PROXY
+        value: "1" # trust Render's forwarded client IP for login throttling
+    disk:
+      name: senfluve-data
+      mountPath: /data
+      sizeGB: 1
